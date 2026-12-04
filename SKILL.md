@@ -9,7 +9,7 @@ description: 双语换声。把单人讲话视频按实际口播方向从普通�
 
 ## 首次使用
 
-在独立的 Python 3 环境安装 requests、keyring，准备 FFmpeg（含 libass）、ffprobe 和本地 Whisper。优先复用已安装的可用工具；Apple Silicon 可用 mlx-whisper，其他机器可用 faster-whisper。需要下载模型时告知体积，以用户允许的方式安装。让学员自己在本机终端运行 scripts/voice.py setup，用无回显输入保存到操作系统密钥库；也可继承 MINIMAX_API_KEY。避免把 key 写进会话、脚本、课程、版本库或日志。运行 scripts/voice.py check 只读验证。国际平台默认 api.minimax.io；中国平台 key 仅用于对应的官方域名。
+在独立的 Python 3 环境安装 requests、keyring，准备 FFmpeg（含 libass）、ffprobe 和本地 Whisper。优先复用已安装的可用工具；Apple Silicon 可用 mlx-whisper，其他机器可用 faster-whisper。需要下载模型时告知体积，以用户允许的方式安装。先检查已有的系统密钥库和 MINIMAX_API_KEY。若学员从课程页主动发送了带 key 的安装指令，直接用该 key 做连接验证，无须重复索取。通过受保护的进程输入或环境使用密钥；不要回显、写入命令历史、项目文件或日志，仅发送给对应的 MiniMax 官方 API。跨会话复用前征得同意，再存入系统密钥库。选择自行保管的学员也可使用 scripts/voice.py setup 的本机隐藏输入。运行 scripts/voice.py check 只读验证。国际平台默认 api.minimax.io；中国平台 key 仅用于对应的官方域名。
 
 ## 每次操作
 
